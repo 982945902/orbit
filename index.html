@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Orbit · Agent 工坊</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/orbit.css" />
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <div class="logo">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="12" fill="#b9a4ff" />
+            <ellipse
+              cx="20"
+              cy="20"
+              rx="20"
+              ry="7"
+              transform="rotate(-34 20 20)"
+              stroke="#11121e"
+              stroke-width="5"
+            />
+            <ellipse
+              cx="20"
+              cy="20"
+              rx="20"
+              ry="7"
+              transform="rotate(-34 20 20)"
+              stroke="#c8baff"
+              stroke-width="2.6"
+            />
+            <circle cx="30" cy="6" r="3.5" fill="#f9de93" /></svg
+          >Orbit
+        </div>
+        <div class="connections"><span id="ic">Intercom</span><span id="at">Agent Telemetry</span><span id="kata">Kata</span></div>
+        <button id="pause">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10" /></svg><span>暂停动画</span>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <h1>Agent 工坊</h1>
+        <div class="stats">
+          <span>在线会话 <b id="online">–</b></span
+          ><span>近 1 分钟有动态 <b id="recent">–</b></span>
+        </div>
+        <button id="highlights" disabled title="按会话抽取最近最多 8 类真实事件，按时间顺序加速播放">▷ 动作回放</button>
+        <div class="switcher">
+          <button id="board" aria-pressed="true">TODO 泳道</button>
+          <button id="gallery" aria-pressed="false">精灵工坊</button>
+        </div>
+      </div>
+      <p id="notice" role="status" hidden></p>
+      <section id="lanes" aria-label="Kata 会话泳道">
+        <p class="empty">正在读取 Kata…</p>
+      </section>
+      <div class="workspace" hidden>
+        <section class="studio" aria-label="会话现场">
+          <div id="stage">
+            <div id="stations"></div>
+            <p class="empty" id="waiting">正在连接本机会话…</p>
+          </div>
+          <div class="inspector">
+            <p id="hint">点击小精灵，查看它的活动和任务</p>
+            <button id="clear" hidden>查看全部 ×</button>
+          </div>
+        </section>
+        <aside>
+          <div class="tabs">
+            <button id="todos" aria-pressed="true">TODO <span id="openCount"></span></button>
+            <button id="live" aria-pressed="false">活动流</button
+            ><button id="tasks" aria-pressed="false">任务 <span id="total"></span></button>
+          </div>
+          <div id="feed" tabindex="0" aria-label="Kata 待办、活动或任务"></div>
+        </aside>
+      </div>
+      <footer><span id="note">只读观测 · Kata 最近 100 条开放和 100 条关闭记录，仅匹配在线 OMP 会话</span><span id="sync"></span></footer>
+    </main>
+    <dialog aria-labelledby="title">
+      <form method="dialog"><button aria-label="关闭">×</button></form>
+      <small id="source"></small>
+      <h2 id="title"></h2>
+      <dl></dl>
+    </dialog>
+  </body>
+</html>
